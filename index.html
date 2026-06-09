@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feathers_D — Premium Men's Clothing</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome Icons (Real Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Feathers_D Stylesheet -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">Feathers<span>_D</span></div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+      <a onclick="showPage('shop')" id="nav-shop">Shop</a>
+      <a onclick="showPage('about')" id="nav-about">About</a>
+      <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="showPage('shop')" title="Search">
+        <i class="fa fa-search"></i>
+      </button>
+      <button class="nav-icon-btn" onclick="openCart()" title="Cart">
+        <i class="fa fa-bag-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== MOBILE MENU ==================== -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobileMenu()"><i class="fa fa-xmark"></i></button>
+  <a onclick="navTo('home')">Home</a>
+  <a onclick="navTo('shop')">Shop</a>
+  <a onclick="navTo('about')">About</a>
+  <a onclick="navTo('contact')">Contact</a>
+</div>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOnOverlay(event)">
+  <div class="cart-drawer">
+    <div class="cart-head">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="closeCart()"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fa fa-bag-shopping"></i>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">LKR 0</span>
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="checkoutWhatsApp()">
+        <i class="fab fa-whatsapp"></i> Order via WhatsApp
+      </button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;">
+        Cash on Delivery
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SECTION — Real Unsplash model image -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">New Collection 2025</p>
+        <h1 class="hero-title">Effortless<br><span class="gold">Style</span></h1>
+        <p class="hero-sub">Light. Bold. Unmistakably You.<br>Crafted for the man who moves with intention.</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-gold" onclick="showPage('shop')">
+            Shop Now <i class="fa fa-arrow-right"></i>
+          </button>
+          <button class="btn btn-outline" onclick="showPage('about')">Our Story</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="hero-badge-text">PREMIUM</span>
+      <span class="hero-badge-text">QUALITY</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Islandwide Delivery <span class="ticker-dot">◆</span></span>
+      <span>Cash on Delivery Available <span class="ticker-dot">◆</span></span>
+      <span>DM to Order <span class="ticker-dot">◆</span></span>
+      <span>Premium Casual Shirts <span class="ticker-dot">◆</span></span>
+      <span>Feathers_D Sri Lanka <span class="ticker-dot">◆</span></span>
+      <span>New Arrivals Weekly <span class="ticker-dot">◆</span></span>
+      <span>Islandwide Delivery <span class="ticker-dot">◆</span></span>
+      <span>Cash on Delivery Available <span class="ticker-dot">◆</span></span>
+      <span>DM to Order <span class="ticker-dot">◆</span></span>
+      <span>Premium Casual Shirts <span class="ticker-dot">◆</span></span>
+      <span>Feathers_D Sri Lanka <span class="ticker-dot">◆</span></span>
+      <span>New Arrivals Weekly <span class="ticker-dot">◆</span></span>
+    </div>
+  </div>
+
+  <!-- DELIVERY BADGES -->
+  <section style="padding:60px 0 0;">
+    <div class="container">
+      <div class="delivery-banner reveal">
+        <div class="delivery-item">
+          <!-- Real FA truck icon -->
+          <i class="fa fa-truck"></i>
+          <span>Islandwide Delivery</span>
+        </div>
+        <div class="delivery-item">
+          <!-- Real FA money icon -->
+          <i class="fa fa-money-bill-wave"></i>
+          <span>Cash on Delivery</span>
+        </div>
+        <div class="delivery-item">
+          <!-- Real FA WhatsApp icon -->
+          <i class="fab fa-whatsapp"></i>
+          <span>DM to Order</span>
+        </div>
+        <div class="delivery-item">
+          <!-- Real FA return icon -->
+          <i class="fa fa-rotate-left"></i>
+          <span>Easy Returns</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Bestsellers</span>
+        <h2>Featured Products</h2>
+        <p>Handpicked pieces that define the Feathers_D aesthetic — refined, wearable, and built to last.</p>
+      </div>
+      <!-- Product cards injected by main.js -->
+      <div class="products-grid" id="featuredGrid"></div>
+      <div style="text-align:center;margin-top:48px;" class="reveal">
+        <button class="btn btn-outline" onclick="showPage('shop')">
+          View All Products <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section style="padding-bottom:100px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Why Feathers_D</span>
+        <h2>Beyond the Ordinary</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal reveal-delay-1">
+          <!-- Real FA feather icon — Premium Fabric -->
+          <div class="why-icon"><i class="fa fa-feather"></i></div>
+          <h3>Premium Fabric</h3>
+          <p>Breathable, soft-touch materials sourced for lasting comfort and a luxurious feel against your skin.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <!-- Real FA shirt icon — Trendy Prints -->
+          <div class="why-icon"><i class="fa fa-shirt"></i></div>
+          <h3>Trendy Prints</h3>
+          <p>Designs inspired by global street style — fresh, expressive, and always ahead of the curve.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <!-- Real FA smile icon — Comfort -->
+          <div class="why-icon"><i class="fa fa-face-smile"></i></div>
+          <h3>All-Day Comfort</h3>
+          <p>Engineered for movement. Whether you're out or laid back, you'll feel as good as you look.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-4">
+          <!-- Real FA crown icon — Exclusive -->
+          <div class="why-icon"><i class="fa fa-crown"></i></div>
+          <h3>Exclusive Drops</h3>
+          <p>Limited releases. Own something rare. Each collection is made in small batches to keep it special.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS — Asymmetric grid with real Unsplash images -->
+  <section class="section-pad" style="padding-top:0;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Just Dropped</span>
+        <h2>New Arrivals</h2>
+      </div>
+      <div class="arrivals-grid reveal">
+        <!-- Real Unsplash lifestyle model image -->
+        <div class="arrival-hero" onclick="openProduct(4)">
+          <img
+            src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=800&auto=format&fit=crop&q=80"
+            alt="Shadow Series" loading="lazy"/>
+          <div class="arrival-label">
+            <p>New Drop</p>
+            <h3>Shadow Series</h3>
+          </div>
+        </div>
+        <!-- Real Unsplash men fashion image -->
+        <div class="arrival-card" onclick="openProduct(5)">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&auto=format&fit=crop&q=80"
+            alt="Linen Luxe" loading="lazy"/>
+          <div class="arrival-label">
+            <p>Limited</p>
+            <h3>Linen Luxe</h3>
+          </div>
+        </div>
+        <!-- Real Unsplash minimal fashion image -->
+        <div class="arrival-card" onclick="openProduct(6)">
+          <img
+            src="https://images.unsplash.com/photo-1516826957135-700dedea698c?w=700&auto=format&fit=crop&q=80"
+            alt="Urban Minimal" loading="lazy"/>
+          <div class="arrival-label">
+            <p>Bestseller</p>
+            <h3>Urban Minimal</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM / LIFESTYLE GRID — Real Unsplash lifestyle photos -->
+  <section style="padding-bottom:100px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">@feathers_d</span>
+        <h2>Live the Aesthetic</h2>
+        <p>Real style, real people. Follow us for daily drops and behind-the-scenes.</p>
+      </div>
+      <div class="insta-grid reveal">
+        <!-- 4 Real Unsplash lifestyle men fashion photos -->
+        <div class="insta-cell">
+          <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=500&auto=format&fit=crop&q=75" loading="lazy" alt="Feathers_D lifestyle"/>
+          <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-cell">
+          <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=500&auto=format&fit=crop&q=75" loading="lazy" alt="Feathers_D lifestyle"/>
+          <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-cell">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&auto=format&fit=crop&q=75" loading="lazy" alt="Feathers_D lifestyle"/>
+          <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-cell">
+          <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=500&auto=format&fit=crop&q=75" loading="lazy" alt="Feathers_D lifestyle"/>
+          <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="insta-cta reveal">
+        <a href="https://instagram.com/feathers_d" target="_blank" class="btn btn-outline">
+          <!-- Real FA instagram icon -->
+          <i class="fab fa-instagram"></i> Follow @feathers_d
+        </a>
+        <p class="insta-handle">Tag us to be featured</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ==================== SHOP PAGE ==================== -->
+<div class="page" id="page-shop">
+  <div class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Men's Collection</span>
+      <h2>Shop All</h2>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:100px;">
+    <div class="shop-layout">
+
+      <!-- FILTER SIDEBAR -->
+      <aside class="shop-sidebar">
+        <div class="filter-section">
+          <h4>Categories</h4>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox" checked> Casual Shirts</label>
+            <label class="filter-option"><input type="checkbox"> Linen Shirts</label>
+            <label class="filter-option"><input type="checkbox"> Printed Shirts</label>
+            <label class="filter-option"><input type="checkbox"> Solid Shirts</label>
+          </div>
+        </div>
+        <div class="filter-section">
+          <h4>Size</h4>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> S</label>
+            <label class="filter-option"><input type="checkbox"> M</label>
+            <label class="filter-option"><input type="checkbox"> L</label>
+            <label class="filter-option"><input type="checkbox"> XL</label>
+          </div>
+        </div>
+        <div class="filter-section">
+          <h4>Color</h4>
+          <div class="color-swatches">
+            <div class="color-swatch selected" style="background:#1a1a1a;border-color:#c9a96e;" title="Black"></div>
+            <div class="color-swatch" style="background:#f5f5f0;" title="White"></div>
+            <div class="color-swatch" style="background:#8B7355;" title="Tan"></div>
+            <div class="color-swatch" style="background:#2c4a2e;" title="Green"></div>
+            <div class="color-swatch" style="background:#1c2b4a;" title="Navy"></div>
+            <div class="color-swatch" style="background:#8b1c1c;" title="Burgundy"></div>
+          </div>
+        </div>
+        <div class="filter-section">
+          <h4>Price Range</h4>
+          <input type="range" class="price-range" min="1000" max="8000" value="8000" id="priceRange" oninput="updatePrice(this.value)">
+          <div class="price-labels">
+            <span>LKR 1,000</span>
+            <span id="priceMax">LKR 8,000</span>
+          </div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;font-size:0.72rem;">
+          <!-- Real FA filter icon -->
+          <i class="fa fa-sliders"></i> Apply Filters
+        </button>
+      </aside>
+
+      <!-- PRODUCT GRID -->
+      <div class="shop-main">
+        <div class="shop-header-bar">
+          <p class="shop-count">Showing <strong>8 products</strong></p>
+          <select class="sort-select">
+            <option>Sort: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest First</option>
+          </select>
+        </div>
+        <!-- All product cards injected by main.js -->
+        <div class="products-grid" id="shopGrid"></div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /page-shop -->
+
+<!-- ==================== PRODUCT DETAIL PAGE ==================== -->
+<div class="page" id="page-product">
+  <div style="padding-top:120px;padding-bottom:100px;">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <button onclick="showPage('shop')" style="background:none;border:none;color:var(--gray);font-size:0.82rem;cursor:pointer;letter-spacing:0.08em;display:flex;align-items:center;gap:8px;">
+          <i class="fa fa-arrow-left"></i> Back to Shop
+        </button>
+      </div>
+      <!-- Product detail injected by main.js -->
+      <div class="product-detail" id="productDetail"></div>
+      <div style="margin-top:80px;">
+        <div class="section-header" style="text-align:left;">
+          <span class="eyebrow">You May Also Like</span>
+          <h2 style="font-size:1.8rem;">Related Pieces</h2>
+        </div>
+        <!-- Related products injected by main.js -->
+        <div class="products-grid" id="relatedGrid"></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-product -->
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div class="page" id="page-about">
+  <div style="padding-top:100px;padding-bottom:100px;">
+    <div class="container">
+
+      <!-- About Hero — Real Unsplash men fashion image -->
+      <div class="about-hero reveal">
+        <img
+          src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1400&auto=format&fit=crop&q=80"
+          alt="Feathers_D Brand" loading="lazy"/>
+        <div class="about-hero-overlay">
+          <div>
+            <span class="eyebrow" style="margin-bottom:12px;display:block;">Est. 2023</span>
+            <h1 style="font-size:clamp(2rem,5vw,3.5rem);">Wear Your<br><span class="gold">Identity</span></h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Story -->
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow">Our Story</span>
+          <div class="divider"></div>
+          <h2 style="font-size:2rem;margin-bottom:24px;">Born from a Passion for Detail</h2>
+          <p style="color:var(--gray);font-size:0.9rem;line-height:1.9;margin-bottom:18px;">
+            Feathers_D was built on a simple belief: that what you wear says everything before you speak a single word.
+            Founded in Sri Lanka, our brand exists to give the modern man a wardrobe that's as intentional as his ambitions.
+          </p>
+          <p style="color:var(--gray);font-size:0.9rem;line-height:1.9;margin-bottom:32px;">
+            Every shirt we create is the result of careful curation — the right fabric, the right cut, the right colour story.
+            We don't do fast fashion. We do considered style, built to outlast seasons.
+          </p>
+          <!-- Real WhatsApp link with official FA WhatsApp icon -->
+          <a href="https://wa.me/94770857264" target="_blank" class="btn btn-gold">
+            <i class="fab fa-whatsapp"></i> Chat with Us
+          </a>
+        </div>
+        <!-- Real Unsplash men lifestyle image -->
+        <div class="about-img reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=700&auto=format&fit=crop&q=80"
+            alt="About Feathers_D" loading="lazy"/>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="section-header reveal" style="margin-top:40px;">
+        <span class="eyebrow">What We Stand For</span>
+        <h2>Our Values</h2>
+      </div>
+      <div class="about-values">
+        <div class="about-value-card reveal reveal-delay-1">
+          <!-- Real FA feather icon -->
+          <i class="fa fa-feather"></i>
+          <h3>Quality First</h3>
+          <p>Premium fabrics. Careful stitching. Zero compromises on the things you feel but can't always see.</p>
+        </div>
+        <div class="about-value-card reveal reveal-delay-2">
+          <!-- Real FA globe icon -->
+          <i class="fa fa-earth-asia"></i>
+          <h3>Local Roots</h3>
+          <p>Proudly Sri Lankan. Designed locally, delivered islandwide — with the care of a hometown brand.</p>
+        </div>
+        <div class="about-value-card reveal reveal-delay-3">
+          <!-- Real FA crown icon -->
+          <i class="fa fa-crown"></i>
+          <h3>Exclusive Style</h3>
+          <p>Limited drops. Each piece is intentional, rare, and meant for those who know the difference.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /page-about -->
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div class="page" id="page-contact">
+  <div class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Get in Touch</span>
+      <h2>Contact Us</h2>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:100px;">
+    <div class="contact-grid">
+
+      <!-- Contact Info -->
+      <div>
+        <h3 style="margin-bottom:32px;font-size:1.3rem;">Reach Out Anytime</h3>
+
+        <!-- Real WhatsApp button with official green + FA icon -->
+        <a href="https://wa.me/94770857264" target="_blank" class="whatsapp-btn">
+          <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i>
+          Chat on WhatsApp
+        </a>
+
+        <div class="contact-info-card">
+          <!-- Real FA phone icon -->
+          <div class="contact-icon"><i class="fa fa-phone"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <p>0770 857 264</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <!-- Real FA Instagram brand icon -->
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div>
+            <h4>Instagram</h4>
+            <p>
+              <a href="https://instagram.com/feathers_d" target="_blank" style="color:var(--gold);">@feathers_d</a>
+            </p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <!-- Real FA truck icon -->
+          <div class="contact-icon"><i class="fa fa-truck"></i></div>
+          <div>
+            <h4>Delivery</h4>
+            <p>Islandwide delivery &middot; Cash on Delivery available</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <!-- Real FA clock icon -->
+          <div class="contact-icon"><i class="fa fa-clock"></i></div>
+          <div>
+            <h4>Response Time</h4>
+            <p>We reply within 2 hours on WhatsApp</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div>
+        <h3 style="margin-bottom:32px;font-size:1.3rem;">Send a Message</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Perera" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="07X XXX XXXX" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="I'm interested in ordering..."></textarea>
+        </div>
+        <button class="btn btn-gold" onclick="submitForm()">
+          <!-- Real FA paper-plane icon -->
+          Send Message <i class="fa fa-paper-plane"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.6rem;cursor:default;">
+          Feathers<span style="color:var(--gold);">_D</span>
+        </div>
+        <p>Premium men's casual shirts designed for the modern Sri Lankan man. Style that speaks before you do.</p>
+        <div class="footer-socials">
+          <!-- Real brand icons from Font Awesome -->
+          <a class="social-btn" href="https://instagram.com/feathers_d" target="_blank" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a class="social-btn" href="https://wa.me/94770857264" target="_blank" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a class="social-btn" href="#" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a class="social-btn" href="#" title="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a onclick="showPage('shop')">All Products</a>
+        <a onclick="showPage('shop')">New Arrivals</a>
+        <a onclick="showPage('shop')">Casual Shirts</a>
+        <a onclick="showPage('shop')">Linen Collection</a>
+      </div>
+      <div class="footer-col">
+        <h4>Brand</h4>
+        <a onclick="showPage('about')">About Us</a>
+        <a onclick="showPage('contact')">Contact</a>
+        <a href="https://instagram.com/feathers_d" target="_blank">Instagram</a>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <a>Size Guide</a>
+        <a>Shipping Info</a>
+        <a>Cash on Delivery</a>
+        <a>Returns Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Feathers_D</span>. All rights reserved.</p>
+      <p style="font-size:0.72rem;color:var(--gray);">Crafted in Sri Lanka 🇱🇰</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Feathers_D JavaScript -->
+<script src="main.js"></script>
+</body>
+</html>
